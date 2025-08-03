@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skills Before Judgement – Podcast</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background-color: #222;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 1rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .highlight {
+      background: #fff3cd;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-left: 5px solid #ffc107;
+    }
+
+    footer {
+      background-color: #222;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    .comment-box {
+      background: #fff;
+      padding: 1rem;
+      margin-top: 2rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .comment-box textarea, .comment-box input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .comment-box button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .comment-box button:hover {
+      background-color: #0056b3;
+    }
+
+    .team {
+      margin-top: 1.5rem;
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Skills Before Judgement</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#comment">Comment</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>🎙️ About the Podcast</h2>
+      <p>
+        “Why judging talent by looks is a losing game” – a podcast hosted by Dil, Aadush, Zayad, and Raaju.
+        We challenge stereotypes faced by girls in sports and remind everyone: <strong>Judge skills, not faces.</strong>
+      </p>
+
+      <div class="highlight">
+        <p>
+          Girls in sports face unfair judgement. While boys are praised for their strength and skills, girls are critiqued for their looks, clothing, or "femininity."
+        </p>
+        <p>
+          A boy’s powerful cricket swing is seen as “natural talent.” A girl doing the same? “Shouldn’t you be dancing?”
+        </p>
+      </div>
+
+      <h3>💡 Key Message</h3>
+      <p>
+        Skills = Respect. Talent earns respect — not appearance. Performance is what matters.
+      </p>
+
+      <p class="team">Podcast by: Dil, Aadush, Zayad, and Raaju</p>
+    </section>
+
+    <section id="comment" class="comment-box">
+      <h2>💬 Leave a Comment</h2>
+      <form onsubmit="submitComment(event)">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required />
+
+        <label for="message">Your Comment</label>
+        <textarea id="message" rows="4" placeholder="Write your thoughts..." required></textarea>
+
+        <button type="submit">Post Comment</button>
+      </form>
+
+      <div id="comments-section">
+        <h3>📢 Listener Comments:</h3>
+        <ul id="comments-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Skills Before Judgement Podcast | Designed with ✨ by Team SBJ
+  </footer>
+
+  <script>
+    function submitComment(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const message = document.getElementById("message").value.trim();
+      if (name && message) {
+        const list = document.getElementById("comments-list");
+        const li = document.createElement("li");
+        li.textContent = `${name}: ${message}`;
+        list.appendChild(li);
+        document.getElementById("name").value = "";
+        document.getElementById("message").value = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
